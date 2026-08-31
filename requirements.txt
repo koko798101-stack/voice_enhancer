@@ -1,0 +1,23 @@
+# Core numeric / DSP stack
+numpy>=2.1.0
+scipy>=1.14.0
+
+# Audio I/O
+soundfile>=0.12.1
+pydub>=0.25.1
+
+# Python 3.13+ removed the stdlib "audioop" module (PEP 594), which pydub
+# still imports unconditionally. This backport restores it. Required on
+# Python 3.13 and newer (harmless/no-op on older versions via the marker).
+audioop-lts>=0.2.1; python_version >= "3.13"
+
+# Noise reduction (audio_processor.py falls back to a built-in numpy/scipy
+# denoiser automatically if this package is missing or fails to import,
+# so it is not a hard blocker, but installing it gives better results).
+noisereduce>=3.0.0
+
+# NOTE: librosa was intentionally removed. It pulled in `numba` and `soxr`
+# (compiled extensions) which caused "DLL load failed while importing
+# soxr_ext" on Windows/Python 3.14, since those projects hadn't yet shipped
+# matching wheels. speed_detector.py now does its own onset/RMS analysis
+# with only numpy + scipy, which have solid Windows wheel support.
